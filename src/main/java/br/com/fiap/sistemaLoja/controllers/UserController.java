@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/user")
+@RequestMapping("/users")
 public class UserController {
 
     @Autowired
@@ -25,14 +25,14 @@ public class UserController {
         return service.addUser(user);
     }
 
-    @GetMapping
+    @GetMapping("{id}")
     public ResponseEntity<User> getUserById(@PathVariable Integer id) {
         return service.getUserById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @DeleteMapping
+    @DeleteMapping("{id}")
     public ResponseEntity<Void> delete(@PathVariable Integer id) {
         service.deleteUser(id);
         return ResponseEntity.noContent().build();
@@ -42,7 +42,5 @@ public class UserController {
     public ResponseEntity<User> updateUser(@PathVariable Integer id, @RequestBody User newUser) {
         User user = service.updateUser(id, newUser);
         return ResponseEntity.ok(newUser);
-
-
     }
 }

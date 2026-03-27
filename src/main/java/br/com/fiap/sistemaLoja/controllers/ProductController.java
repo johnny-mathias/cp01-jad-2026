@@ -7,7 +7,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/products")
@@ -44,5 +43,4 @@ public class ProductController {
         Product product = service.updateProduct(id, newProduct);
         return ResponseEntity.ok(newProduct);
     }
-
 }
